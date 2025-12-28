@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Console Appender - Message only (NO stack trace) -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level - %msg%n</pattern>
+                <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- File Appender - Full stack trace -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/insurance-claim.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>logs/insurance-claim.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n%ex{full}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+    
+  <appender name="LOGIN_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+      
+        <file>logs/login-audit.log</file>
+        
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+        
+            <fileNamePattern>logs/login-audit.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>60</maxHistory> 
+        </rollingPolicy>
+        
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ========================================== -->
+    <!-- 4. NEW: SPECIFIC LOGGER FOR LOGIN AUDIT    -->
+    <!-- ========================================== -->
+    <!-- Java-வில் 'LoginLogger' என அழைத்தால் இங்கே வரும் -->
+    <logger name="LoginLogger" level="INFO" additivity="false">
+        <appender-ref ref="LOGIN_FILE" />
+    </logger>
+
+
+    <!-- Your application - NO stack trace in console -->
+    <logger name="com.insuranceclaimmanagement.main" level="DEBUG" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE" />
+    </logger>
+
+    <!-- Spring/Hibernate - NO stack trace in console -->
+    <logger name="org.springframework" level="INFO" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE" />
+    </logger>
+
+    <logger name="org.hibernate" level="INFO" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE" />
+    </logger>
+
+    <!-- Root logger -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE" />
+    </root>
+
+</configuration>

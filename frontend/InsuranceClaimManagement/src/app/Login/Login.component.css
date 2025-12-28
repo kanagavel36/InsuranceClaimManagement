@@ -1,0 +1,108 @@
+.backcolor {
+    background: -webkit-linear-gradient(135deg, #0000ff, #01012c);
+    margin-top: 0%;
+    padding: 1%;
+    min-height: 100vh;
+}
+
+.login {
+    margin-top: 3%;
+    padding: 2%; 
+}
+
+.login-left {
+    text-align: center;
+    color: #fff;
+    margin-top: 4%;
+}
+
+.rocket-img {
+    width: 150px;
+    height: auto;
+    animation: mover 1s infinite alternate;
+}
+
+@keyframes mover {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-70px); }
+}
+
+.login-right {
+    background: white;
+    padding-bottom: 30px;
+}
+
+/* Laptop & Tablet Landscape (Fixed Design) */
+@media (min-width: 768px) {
+    .login-right {
+        border-top-left-radius: 20% 50%;
+        border-bottom-left-radius: 20% 50%;
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 767px) {
+    .login-right {
+        border-radius: 20px;
+        margin-top: 20px;
+    }
+    .rocket-img {
+        width: 60px;
+    }
+    @keyframes mover {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-30px); }
+    }
+}
+
+.login-right .input1 {
+    border: none;
+    border-bottom: 2px groove #383d41;
+    border-radius: 0;
+    font-weight: bold;
+    color: #383d41;
+    width: 100%;
+    padding: 10px;
+}
+
+.login-right .input1:focus {
+    box-shadow: none;
+    border-bottom: 2px solid #0000ff;
+}
+
+.login .login-form {
+    padding: 5%;
+    margin-top: 5%;
+}
+
+.login-right .btnlogin {
+    margin-top: 5%;
+    border: none;
+    border-radius: 1.5rem;
+    padding: 10px;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+}
+
+.login-heading {
+    text-align: center;
+    margin-top: 8%;
+    color: #495057;
+    font-weight: bold;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-top: 5px;
+}
+.rocket-img {
+    width: 100px;  
+    height: auto; 
+    animation: mover 1s infinite alternate;
+    margin-top: 15%;
+    margin-bottom: 5%;
+}

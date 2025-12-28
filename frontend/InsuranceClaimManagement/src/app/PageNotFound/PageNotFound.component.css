@@ -1,0 +1,23 @@
+.error-container {
+  background: -webkit-linear-gradient(135deg, #0000ff, #01012c);
+  overflow: hidden;
+}
+
+.shadow-lg {
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.3) !important;
+}
+
+h1 {
+  letter-spacing: 5px;
+}
+
+.btn-primary {
+  background-color: #0000ff;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #01012c;
+  transform: translateY(-3px);
+}

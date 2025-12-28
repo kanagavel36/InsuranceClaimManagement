@@ -1,0 +1,157 @@
+<div class="container mt-4 pb-5">
+  
+  <div class="header-banner shadow-sm mb-4">
+    <h4 class="m-0"><i class="fa-solid fa-list-check me-2"></i>Policy Inventory Management</h4>
+  </div>
+
+  <div class="card mb-4 border-0 shadow-sm">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-2 col-6">
+          <label class="small fw-bold text-muted">Policy ID</label>
+          <input type="text" class="form-control border-primary" placeholder="ID" [(ngModel)]="policyIdFilter" (input)="applyFilters()">
+        </div>
+        <div class="col-md-3 col-6">
+          <label class="small fw-bold text-muted">Policy Name</label>
+          <input type="text" class="form-control border-primary" placeholder="Search name" [(ngModel)]="policyNameFilter" (input)="applyFilters()">
+        </div>
+        <div class="col-md-2 col-6">
+          <label class="small fw-bold text-muted">Status</label>
+          <select class="form-select border-primary" [(ngModel)]="statusFilter" (change)="applyFilters()">
+            <option value="">All</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="col-md-3 col-6">
+          <label class="small fw-bold text-muted">Coverage</label>
+          <select class="form-select border-primary" [(ngModel)]="coverageFilter" (change)="applyFilters()">
+            <option value="">All Range</option>
+            <option value="0-50000">Up to ₹50k</option>
+            <option value="500001+">Above ₹5L</option>
+          </select>
+        </div>
+        <div class="col-md-2 col-12 d-flex align-items-end">
+          <button class="btn btn-primary w-100 fw-bold" (click)="clearFilters()">CLEAR ALL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive shadow rounded-3">
+    <table class="table table-hover align-middle mb-0">
+     <thead class="custom-header">
+  <tr>
+    <th class="text-center">VIEW</th>
+    <th (click)="sortBy('policyId')" class="sortable">ID <i class="fa-solid fa-sort ms-1"></i></th>
+    <th (click)="sortBy('policyName')" class="sortable">POLICY NAME</th>
+    <th>COVERAGE</th>
+    <th>PREMIUM</th>
+    <th class="text-center">STATUS</th>
+    <th class="text-center" *ngIf="userType === 1">MODIFY</th>
+  </tr>
+</thead>
+      <tbody>
+        <tr *ngFor="let policy of paginatedPolicies">
+          <td class="text-center">
+            <button class="btn view-btn" (click)="viewDetails(policy)">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </td>
+          <td>#{{ policy.policyId }}</td>
+          <td>{{ policy.policyName }}</td>
+          <td>₹{{ policy.coverageAmount | number }}</td>
+          <td>₹{{ policy.monthlyPayableAmount | number }}</td>
+          <td class="text-center">
+            <span [class]="policy.isActive ? 'badge bg-success' : 'badge bg-danger'">
+              {{ policy.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td class="text-center" *ngIf="userType === 1">
+            <button class="btn edit-btn" (click)="editPolicy(policy.policyId)">
+              <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="mt-4" *ngIf="totalPages > 1">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <a class="page-link" (click)="goToPage(currentPage - 1)">PREV</a>
+      </li>
+      <li class="page-item" *ngFor="let p of getPages()">
+        <a class="page-link" [class.active-page]="p === currentPage" (click)="goToPage(p)">{{ p }}</a>
+      </li>
+      <li class="page-item" [class.disabled]="currentPage === totalPages">
+        <a class="page-link" (click)="goToPage(currentPage + 1)">NEXT</a>
+      </li>
+    </ul>
+  </nav>
+
+
+<div class="modal-overlay" *ngIf="selectedPolicy" (click)="closeDetails()">
+  <div class="modal-card border-0 shadow-lg animate-pop" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header d-flex justify-content-between align-items-center border-0 px-4 py-3" style="background-color: #193ea1;">
+      <h5 class="m-0 fw-bold text-white letter-spacing-1">
+        <i class="fa-solid fa-file-invoice me-2"></i>POLICY SPECIFICATION
+      </h5>
+      <button class="btn-close btn-close-white opacity-75" (click)="closeDetails()"></button>
+    </div>
+    
+    <div class="modal-body p-4 bg-white">
+      <div class="info-list">
+        
+        <div class="info-row">
+          <div class="info-label"><i class="fa-solid fa-hashtag me-2"></i>Policy ID</div>
+          <div class="info-value text-dark">#{{ selectedPolicy.policyId }}</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><i class="fa-solid fa-shield-halved me-2"></i>Policy Name</div>
+          <div class="info-value text-primary">{{ selectedPolicy.policyName }}</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><i class="fa-solid fa-indian-rupee-sign me-2"></i>Coverage Amount</div>
+          <div class="info-value text-success">₹{{ selectedPolicy.coverageAmount | number }}</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><i class="fa-solid fa-calendar-check me-2"></i>Monthly Premium</div>
+          <div class="info-value text-dark">₹{{ selectedPolicy.monthlyPayableAmount | number }}</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><i class="fa-solid fa-hourglass-start me-2"></i>Waiting Period</div>
+          <div class="info-value text-dark">{{ selectedPolicy.claimActivationPeriodMonths }} Months</div>
+        </div>
+
+        <div class="info-row no-border">
+          <div class="info-label"><i class="fa-solid fa-signal me-2"></i>Policy Status</div>
+          <div class="info-value">
+            <span [class]="selectedPolicy.isActive ? 'badge bg-success px-3' : 'badge bg-danger px-3'">
+              {{ selectedPolicy.isActive ? 'ACTIVE' : 'INACTIVE' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="desc-container mt-3 p-3 rounded-3 border-start border-4 border-primary bg-light">
+          <label class="desc-label d-block fw-bold text-muted mb-2 text-uppercase small">Policy Description</label>
+          <p class="desc-text m-0 text-black fw-medium small" style="line-height: 1.6;">
+            {{ selectedPolicy.policyDescription }}
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer bg-light px-4 py-3 border-top d-flex justify-content-end">
+      <button class="btn btn-primary rounded-pill px-5 fw-bold shadow-sm" (click)="closeDetails()">
+        GOT IT
+      </button>
+    </div>
+  </div>
+</div>
+</div>

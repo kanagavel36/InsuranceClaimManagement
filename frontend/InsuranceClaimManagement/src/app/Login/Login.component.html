@@ -1,0 +1,84 @@
+<div class='backcolor min-vh-100'>
+    <div class="container-fluid">
+        <div class="row align-items-center pt-2">
+            <div class="col-6 col-sm-2 col-md-2 col-lg-2 text-center text-sm-end">
+                <img src="Logo.png" class="img-fluid rounded-pill mt-2" alt="logo2" style="width: 80px; height: 80px;">
+            </div>
+            <div class="col-12 col-sm-8 col-md-8 col-lg-8 text-center text-white order-3 order-sm-2">
+                <label class="text-uppercase fw-bold fs-3 fs-md-2 mt-3 mt-sm-0">
+                    <br class="d-none d-lg-block">
+                    Insurance Claim Management
+                </label>
+            </div>
+            <div class="col-6 col-sm-2 col-md-2 col-lg-2 text-center text-sm-start order-2 order-sm-3">
+                <img src="ins.jpg" alt="logo1" class="img-fluid rounded-pill mt-2" style="width: 80px; height: 80px;">
+            </div>
+        </div>
+
+        <div class="row login justify-content-center">
+            <div class="col-12 col-sm-12 col-md-4 col-lg-4 login-left mb-4 mb-md-0">
+                <img src="rocket36.png" alt="rocket" class="rocket-img img-fluid" height="10px"/>
+                <h1 class="h3 fw-bold">Get Your Claims Managed Effortlessly.</h1>
+                <h1 class="h5 fw-semibold my-4 my-lg-5">
+                    Welcome <i class="fa-regular fa-face-smile fa-xl"></i>
+                </h1>
+            </div>
+
+            <div class="col-12 col-sm-12 col-md-8 col-lg-8 login-right shadow-lg">
+                <div class="tab-content" id="myTabContent">
+                    <div class="tab-pane fade show active" id="staff" role="tabpanel">
+                        <h3 class="login-heading">
+                            Login to Verify <i class="fa-solid fa-users fa-beat-fade"></i>
+                        </h3>
+                        <div class="login-form">
+                            <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+                                <div class="row mb-3">
+                                    <div class="col-10 col-md-10 col-lg-6 offset-md-1 offset-lg-3 mb-3">
+                                        <input type="email" name="email" [(ngModel)]="email" class="form-control input1"
+                                            placeholder="Enter Email" required email #userInput="ngModel">
+                                        <div *ngIf="userInput.touched && userInput.invalid" class="error-message">
+                                            <span *ngIf="userInput.errors?.['required']">Email is required</span>
+                                            <span *ngIf="userInput.errors?.['email']">Please enter a valid email
+                                                address</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-10 col-md-10 col-lg-6 offset-1 offset-md-1 offset-lg-3">
+                                        <input type="password" name="password" [(ngModel)]="password"
+                                            class="form-control input1" placeholder="Enter password" required
+                                            #passInput="ngModel">
+                                        <div *ngIf="passInput.invalid && passInput.touched" class="error-message">
+                                            Password is required
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3" *ngIf="loginError">
+                                    <div class="col-10 col-md-10 col-lg-6 offset-1 offset-md-1 offset-lg-3">
+                                        <div class="alert alert-danger py-2">
+                                            {{ errorMessage }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-10 col-md-10 col-lg-6 offset-1 offset-md-1 offset-lg-3">
+                                        <button type="submit" class="btn btn-primary btnlogin"
+                                            [disabled]="loginForm.invalid || isLoading">
+                                            <span *ngIf="!isLoading">Login</span>
+                                            <span *ngIf="isLoading">
+                                                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                                Logging in...</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

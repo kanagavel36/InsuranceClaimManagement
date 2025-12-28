@@ -1,0 +1,30 @@
+-- 1. Master Country (5 Records)
+
+INSERT INTO master_country (country_name) VALUES ('India'),('USA'),('UK'),('Canada'),('Australia');
+
+-- 2. Master State (25 Records)
+
+INSERT INTO master_state (state_name, country_id) VALUES ('Tamil Nadu',1),('Kerala',1),('Karnataka',1),('Andhra Pradesh',1),('Telangana',1),('California',2),('Texas',2),('Florida',2),('New York',2),('Washington',2),('England',3),('Scotland',3),('Wales',3),('Northern Ireland',3),('Greater London',3),('Ontario',4),('Quebec',4),('British Columbia',4),('Alberta',4),('Manitoba',4),('New South Wales',5),('Victoria',5),('Queensland',5),('Western Australia',5),('South Australia',5);
+
+
+-- 3. Master City (250 Records 
+
+INSERT INTO master_city (city_name, state_id) VALUES ('Chennai',1),('Coimbatore',1),('Madurai',1),('Trichy',1),('Salem',1),('Tirunelveli',1),('Erode',1),('Vellore',1),('Thoothukudi',1),('Thanjavur',1),('Kochi',2),('Thiruvananthapuram',2),('Kozhikode',2),('Kollam',2),('Thrissur',2),('Alappuzha',2),('Palakkad',2),('Malappuram',2),('Kottayam',2),('Kasaragod',2),('Bengaluru',3),('Mysore',3),('Hubli',3),('Mangalore',3),('Belgaum',3),('Gulbarga',3),('Davanagere',3),('Bellary',3),('Shimoga',3),('Tumkur',3),('Visakhapatnam',4),('Vijayawada',4),('Guntur',4),('Nellore',4),('Kurnool',4),('Rajahmundry',4),('Tirupati',4),('Kakinada',4),('Kadapa',4),('Anantapur',4),('Hyderabad',5),('Warangal',5),('Nizamabad',5),('Khammam',5),('Karimnagar',5),('Ramagundam',5),('Mahbubnagar',5),('Nalgonda',5),('Adilabad',5),('Suryapet',5)
+,('Los Angeles',6),('San Francisco',6),('San Diego',6),('San Jose',6),('Sacramento',6),('Fresno',6),('Long Beach',6),('Oakland',6),('Anaheim',6),('Riverside',6),('Houston',7),('San Antonio',7),('Dallas',7),('Austin',7),('Fort Worth',7),('El Paso',7),('Arlington',7),('Corpus Christi',7),('Plano',7),('Laredo',7),('Miami',8),('Tampa',8),('Orlando',8),('Jacksonville',8),('St. Petersburg',8),('Hialeah',8),('Tallahassee',8),('Fort Lauderdale',8),('Port St. Lucie',8),('Cape Coral',8),('New York City',9),('Buffalo',9),('Rochester',9),('Yonkers',9),('Syracuse',9),('Albany',9),('New Rochelle',9),('Mount Vernon',9),('Schenectady',9),('Utica',9),('Seattle',10),('Spokane',10),('Tacoma',10),('Vancouver',10),('Bellevue',10),('Kent',10),('Everett',10),('Renton',10),('Federal Way',10),('Yakima',10)
+,('London',11),('Birmingham',11),('Manchester',11),('Liverpool',11),('Leeds',11),('Sheffield',11),('Bristol',11),('Newcastle',11),('Sunderland',11),('Wolverhampton',11),('Glasgow',12),('Edinburgh',12),('Aberdeen',12),('Dundee',12),('Paisley',12),('East Kilbride',12),('Livingston',12),('Hamilton',12),('Cumbernauld',12),('Dunfermline',12),('Cardiff',13),('Swansea',13),('Newport',13),('Wrexham',13),('Barry',13),('Neath',13),('Cwmbran',13),('Bridgend',13),('Llanelli',13),('Caerphilly',13),('Belfast',14),('Derry',14),('Lisburn',14),('Newtownabbey',14),('Bangor',14),('Craigavon',14),('Castlereagh',14),('Ballymena',14),('Newtownards',14),('Newry',14),('Westminster',15),('Croydon',15),('Barnet',15),('Ealing',15),('Bromley',15),('Enfield',15),('Brent',15),('Lambeth',15),('Wandsworth',15),('Lewisham',15)
+,('Toronto',16),('Ottawa',16),('Mississauga',16),('Brampton',16),('Hamilton',16),('London',16),('Markham',16),('Vaughan',16),('Kitchener',16),('Windsor',16),('Montreal',17),('Quebec City',17),('Laval',17),('Gatineau',17),('Longueuil',17),('Sherbrooke',17),('Saguenay',17),('Levis',17),('Trois-Rivieres',17),('Terrebonne',17),('Vancouver',18),('Surrey',18),('Burnaby',18),('Richmond',18),('Abbotsford',18),('Coquitlam',18),('Kelowna',18),('Langley',18),('Saanich',18),('Delta',18),('Calgary',19),('Edmonton',19),('Red Deer',19),('Lethbridge',19),('St. Albert',19),('Medicine Hat',19),('Grande Prairie',19),('Airdrie',19),('Spruce Grove',19),('Leduc',19),('Winnipeg',20),('Brandon',20),('Steinbach',20),('Thompson',20),('Portage la Prairie',20),('Winkler',20),('Selkirk',20),('Morden',20),('Dauphin',20),('Flin Flon',20)
+,('Sydney',21),('Newcastle',21),('Wollongong',21),('Central Coast',21),('Maitland',21),('Tweed Heads',21),('Wagga Wagga',21),('Albury',21),('Coffs Harbour',21),('Port Macquarie',21),('Melbourne',22),('Geelong',22),('Ballarat',22),('Bendigo',22),('Shepparton',22),('Melton',22),('Sunbury',22),('Pakenham',22),('Mildura',22),('Wodonga',22),('Brisbane',23),('Gold Coast',23),('Sunshine Coast',23),('Townsville',23),('Cairns',23),('Toowoomba',23),('Mackay',23),('Rockhampton',23),('Hervey Bay',23),('Bundaberg',23),('Perth',24),('Bunbury',24),('Geraldton',24),('Kalgoorlie',24),('Albany',24),('Karratha',24),('Broome',24),('Port Hedland',24),('Esperance',24),('Busselton',24),('Adelaide',25),('Mount Gambier',25),('Whyalla',25),('Murray Bridge',25),('Port Pirie',25),('Port Augusta',25),('Port Lincoln',25),('Victor Harbor',25),('Gawler',25),('Roxby Downs',25);
+
+
+-- 4. Other Masters (Gender, UserType, Status)
+
+INSERT INTO master_gender (gender_name) VALUES ('Male'),('Female'),('Transgender');
+INSERT INTO master_user_type (user_type_name) VALUES ('Admin'),('Employee'),('Customer');
+INSERT INTO master_claim_approval_status (approval_status_name) VALUES ('Submitted'),('Under Review'),('Approved'),('Rejected'),('Closed');
+
+-- user Insert Query:
+
+INSERT INTO users (user_email, user_password, user_type_id, is_active) VALUES ('admin@icms.com', 'Admin@123', 1, 1);
+INSERT INTO user_details (user_id, full_name, mobile_number, gender_id, date_of_birth, country_id, state_id, city_id, address_line, pan_number, aadhaar_number, bank_account_number) VALUES (
+    LAST_INSERT_ID(),'Admin User','9876543210',1,'1990-01-01',1,1,1,'No: 10, ICMS Tower, Anna Nagar, Chennai','ABCDE1234F','123456789012','9876543210123'
+);

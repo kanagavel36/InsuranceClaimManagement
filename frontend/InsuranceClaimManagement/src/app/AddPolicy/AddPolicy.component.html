@@ -1,0 +1,107 @@
+<div class="container mt-4 mb-5 px-2 px-sm-3">
+  <div class="card shadow-sm border-0 main-form-card">
+    
+   <div class="card-header text-white py-3" style="background-color: #193ea1;">
+    <h4 class="mb-0 fw-bold">
+        <i class="fa-solid fa-file-shield me-2"></i> Create New Policy
+    </h4>
+    <p class="mb-0 small opacity-75">Register a new insurance plan into the system inventory</p>
+</div>
+    
+    <div class="card-body p-3 p-sm-4 bg-white">
+      <form #form="ngForm" (ngSubmit)="submit(form)">
+        
+        <div class="form-section-header">
+          <i class="fa-solid fa-info-circle"></i> Policy Identification
+        </div>
+        <div class="row g-3 mb-4 section-container">
+          <div class="col-12">
+            <label class="form-label">Policy Name <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-signature"></i></span>
+              <input type="text" name="policyName" ngModel #policyName="ngModel" required 
+                     pattern="^[a-zA-Z\s]+$" class="form-control" placeholder="Ex: Life Secure Plus">
+            </div>
+            <div class="error-msg" *ngIf="policyName.invalid && (policyName.touched || form.submitted)">
+              <span *ngIf="policyName.errors?.['required']">Policy Name is required.</span>
+              <span *ngIf="policyName.errors?.['pattern']">Name should contain only letters and spaces.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section-header">
+          <i class="fa-solid fa-coins"></i> Financial Configuration
+        </div>
+        <div class="row g-3 mb-4 section-container">
+          <div class="col-12 col-md-6">
+            <label class="form-label">Total Coverage Amount (₹) <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-shield-heart"></i></span>
+              <input type="number" name="coverageAmount" ngModel #coverageAmount="ngModel" required 
+                     min="1" class="form-control" placeholder="500000">
+            </div>
+            <div class="error-msg" *ngIf="coverageAmount.invalid && (coverageAmount.touched || form.submitted)">
+              Enter a valid positive coverage amount.
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label">Monthly Premium (EMI) <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+              <input type="number" name="monthlyPayableAmount" ngModel #monthlyPayableAmount="ngModel" required 
+                     min="1" class="form-control" placeholder="1500">
+            </div>
+            <div class="error-msg" *ngIf="monthlyPayableAmount.invalid && (monthlyPayableAmount.touched || form.submitted)">
+              Enter a valid monthly payment.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section-header">
+          <i class="fa-solid fa-clock-rotate-left"></i> Terms & Description
+        </div>
+        <div class="row g-3 mb-4 section-container">
+          <div class="col-12 col-md-6">
+            <label class="form-label">Waiting Period (Months) <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-hourglass-start"></i></span>
+              <input type="number" name="claimActivationPeriodMonths" ngModel #claimAct="ngModel" 
+                     required min="1" max="60" class="form-control" placeholder="Ex: 6">
+            </div>
+            <div class="error-msg" *ngIf="claimAct.invalid && (claimAct.touched || form.submitted)">
+              Enter a valid period (1-60 months).
+            </div>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Policy Description <span class="text-danger">*</span></label>
+            <textarea name="policyDescription" ngModel #policyDesc="ngModel" required 
+                      class="form-control" rows="3" placeholder="Explain the benefits..."></textarea>
+            <div class="error-msg" *ngIf="policyDesc.invalid && (policyDesc.touched || form.submitted)">
+              Description is required.
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-danger mt-3 py-2 border-0 shadow-sm" *ngIf="serverErrorMessage">
+          <i class="fa-solid fa-triangle-exclamation me-2"></i> {{ serverErrorMessage }}
+        </div>
+
+        <div class="card-footer bg-transparent border-0 d-flex flex-column flex-sm-row justify-content-between align-items-center px-0 mt-4 gap-3">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="isActive" name="isActive" ngModel [ngModel]="true">
+            <label class="form-check-label fw-bold ms-2" for="isActive">Set as Active Plan</label>
+          </div>
+          <div class="w-100 w-sm-auto d-flex gap-2">
+            <button type="button" class="btn btn-light border flex-grow-1 px-4 fw-bold" (click)="form.reset(); serverErrorMessage=''">
+              <i class="fa-solid fa-eraser me-1"></i> Clear
+            </button>
+            <button type="submit" class="btn btn-primary flex-grow-1 px-5 shadow-sm fw-bold" [disabled]="form.invalid">
+              <i class="fa-solid fa-plus-circle me-1"></i> Register
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

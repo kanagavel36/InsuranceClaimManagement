@@ -1,0 +1,73 @@
+.header-banner {
+    background-color: #193ea1;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.custom-header th {
+    background-color: #193ea1 !important;
+    color: white !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 15px;
+    border: none;
+}
+
+.table tbody td {
+    color: #000 !important;
+    font-weight: 550 !important; 
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f4f9;
+}
+
+.edit-btn {
+    background-color: #193ea1;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    border: none;
+    transition: 0.3s;
+}
+
+.edit-btn:hover {
+    background-color: #1e3a8a;
+    transform: translateY(-2px);
+}
+
+/* --- PAGINATION --- */
+.page-link {
+    color: #193ea1;
+    font-weight: bold;
+    border: 1px solid #dee2e6;
+    margin: 0 3px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.active-page {
+    background-color: #193ea1 !important;
+    color: white !important;
+    font-weight: 900 !important;
+    border-color: #193ea1 !important;
+}
+
+.badge {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.bg-success { background-color: #01d773 !important; }
+.bg-danger { background-color: #ff4658 !important; }
+
+.sortable { cursor: pointer; }
+.btn-primary { background-color: #193ea1 !important; border: none; }

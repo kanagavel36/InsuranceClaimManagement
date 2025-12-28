@@ -1,0 +1,182 @@
+<div class="container mt-4 mb-5 px-2 px-sm-3">
+  <div class="card shadow-sm border-0 main-form-card">
+    <div class="card-header text-white py-3" style="background-color: #193ea1;">
+      <h4 class="mb-0 fw-bold"><i class="fa-solid fa-user-plus me-2"></i> User Registration</h4>
+      <p class="mb-0 small opacity-75">Fill account and profile details below</p>
+    </div>
+    
+    <div class="card-body p-3 p-sm-4 bg-white">
+      <form #form="ngForm" (ngSubmit)="onSubmit(form)">
+        
+        <div class="form-section-header"><i class="fa-solid fa-shield-halved"></i> Account Security</div>
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-4">
+            <label class="form-label">Email Address <span class="text-danger">*</span></label>
+            <input type="email" name="userEmail" [(ngModel)]="user.userEmail" required email #email="ngModel"
+                   class="form-control" placeholder="name@example.com">
+            <div class="text-danger small fw-bold mt-1" *ngIf="email.invalid && (email.touched || form.submitted)">
+               <span *ngIf="email.errors?.['required']">Email is required.</span>
+               <span *ngIf="email.errors?.['email']">Enter a valid email address.</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <label class="form-label">Secure Password <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-key"></i></span>
+              <input type="password" name="userPassword" [(ngModel)]="user.userPassword" 
+                     required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@$!%*?&]).{8,}" 
+                     #pass="ngModel" class="form-control" placeholder="••••••••">
+            </div>
+            <div class="text-danger small fw-bold mt-1" *ngIf="pass.invalid && (pass.touched || form.submitted)">
+               <span *ngIf="pass.errors?.['required']">Password is required.</span>
+               <span *ngIf="pass.errors?.['pattern']">8+ chars, 1 Uppercase, 1 Lowercase, 1 Number, 1 Special character.</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4" *ngIf="isRoleVisible">
+            <label class="form-label">User Access Role <span class="text-danger">*</span></label>
+            <select name="userTypeId" [(ngModel)]="user.userTypeId" required #role="ngModel" class="form-select">
+              <option value="0" disabled>Select Role</option>
+              <option *ngFor="let t of availableUserTypes" [value]="t.userTypeId">{{ t.userTypeName }}</option>
+            </select>
+            <div class="text-danger small fw-bold mt-1" *ngIf="(user.userTypeId == 0 || role.invalid) && (role.touched || form.submitted)">
+                Role selection is required.
+            </div>
+          </div>
+          
+          <div class="col-12 col-md-4" *ngIf="!isRoleVisible">
+            <label class="form-label">User Access Role</label>
+            <input type="text" class="form-control bg-light fw-bold text-primary" value="Customer" readonly>
+          </div>
+        </div>
+
+        <div class="form-section-header"><i class="fa-solid fa-user-tag"></i> Personal Profile</div>
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-6 col-lg-3">
+            <label class="form-label">Full Legal Name <span class="text-danger">*</span></label>
+            <input type="text" name="fullName" [(ngModel)]="user.userDetails!.fullName" required 
+                   pattern="^[a-zA-Z\s]+$" #fname="ngModel" class="form-control">
+            <div class="text-danger small fw-bold mt-1" *ngIf="fname.invalid && (fname.touched || form.submitted)">
+                Full name (letters only) is required.
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
+            <input type="text" name="mobileNumber" [(ngModel)]="user.userDetails!.mobileNumber" required 
+                   pattern="^[6-9]\d{9}$" maxlength="10" #mob="ngModel" class="form-control">
+            <div class="text-danger small fw-bold mt-1" *ngIf="mob.invalid && (mob.touched || form.submitted)">
+               Valid 10-digit mobile number required.
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <label class="form-label">Gender <span class="text-danger">*</span></label>
+            <select name="genderId" [(ngModel)]="user.userDetails!.genderId" required #gen="ngModel" class="form-select">
+              <option value="0" disabled>Select Gender</option>
+              <option *ngFor="let g of genders" [value]="g.genderId">{{ g.genderName }}</option>
+            </select>
+            <div class="text-danger small fw-bold mt-1" *ngIf="(user.userDetails!.genderId == 0 || gen.invalid) && (gen.touched || form.submitted)">
+                Gender is required.
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <label class="form-label">Date of Birth <span class="text-danger">*</span></label>
+            <input type="date" name="dateOfBirth" [(ngModel)]="user.userDetails!.dateOfBirth" required #dob="ngModel" class="form-control">
+            <div class="text-danger small fw-bold mt-1" *ngIf="dob.invalid && (dob.touched || form.submitted)">
+                Date of birth is required.
+            </div>
+          </div>
+        </div>
+        <div class="form-section-header"><i class="fa-solid fa-map-location-dot"></i> Address & Location</div>
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-4">
+            <label class="form-label">Country <span class="text-danger">*</span></label>
+            <select name="countryId" [(ngModel)]="user.userDetails!.countryId" required #count="ngModel" class="form-select" (change)="onCountryChange()">
+              <option value="0" disabled>Select Country</option>
+              <option *ngFor="let c of countries" [value]="c.countryId">{{ c.countryName }}</option>
+            </select>
+            <div class="text-danger small fw-bold mt-1" *ngIf="user.userDetails!.countryId == 0 && (count.touched || form.submitted)">
+                Please select country.
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label">State <span class="text-danger">*</span></label>
+            <select name="stateId" [(ngModel)]="user.userDetails!.stateId" required #stat="ngModel" class="form-select" (change)="onStateChange()">
+              <option value="0" disabled>Select State</option>
+              <option *ngFor="let s of states" [value]="s.stateId">{{ s.stateName }}</option>
+            </select>
+            <div class="text-danger small fw-bold mt-1" *ngIf="user.userDetails!.stateId == 0 && (stat.touched || form.submitted)">
+                Please select state.
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label">City <span class="text-danger">*</span></label>
+            <select name="cityId" [(ngModel)]="user.userDetails!.cityId" required #cty="ngModel" class="form-select">
+              <option value="0" disabled>Select City</option>
+              <option *ngFor="let ci of cities" [value]="ci.cityId">{{ ci.cityName }}</option>
+            </select>
+            <div class="text-danger small fw-bold mt-1" *ngIf="user.userDetails!.cityId == 0 && (cty.touched || form.submitted)">
+                Please select city.
+            </div>
+          </div>
+          <div class="col-12 mt-2">
+            <label class="form-label">Address Line <span class="text-danger">*</span></label>
+            <textarea name="addressLine" [(ngModel)]="user.userDetails!.addressLine" required #addr="ngModel" class="form-control" rows="2"></textarea>
+            <div class="text-danger small fw-bold mt-1" *ngIf="addr.invalid && (addr.touched || form.submitted)">
+                Address is required.
+            </div>
+          </div>
+        </div>
+        <div class="form-section-header"><i class="fa-solid fa-building-columns"></i> Identity & Banking</div>
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-4">
+            <label class="form-label">PAN Number <span class="text-danger">*</span></label>
+            <input type="text" name="panNumber" [(ngModel)]="user.userDetails!.panNumber" required 
+                   pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}" #pan="ngModel" class="form-control text-uppercase">
+            <div class="text-danger small fw-bold mt-1" *ngIf="pan.invalid && (pan.touched || form.submitted)">
+               Format: ABCDE1234F
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label">Aadhaar Number <span class="text-danger">*</span></label>
+            <input type="text" name="aadhaarNumber" [(ngModel)]="user.userDetails!.aadhaarNumber" required 
+                   pattern="^\d{12}$" maxlength="12" #aad="ngModel" class="form-control">
+            <div class="text-danger small fw-bold mt-1" *ngIf="aad.invalid && (aad.touched || form.submitted)">
+               Valid 12-digit Aadhaar number required.
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label">Bank Account <span class="text-danger">*</span></label>
+            <input type="text" name="bankAccountNumber" [(ngModel)]="user.userDetails!.bankAccountNumber" required 
+                   pattern="^\d{9,18}$" #bank="ngModel" class="form-control" placeholder="Enter Full A/C Number">
+            <div class="text-danger small fw-bold mt-1" *ngIf="bank.invalid && (bank.touched || form.submitted)">
+                <span *ngIf="bank.errors?.['required']">Bank account is required.</span>
+                <span *ngIf="bank.errors?.['pattern']">Account number must be 9 to 18 digits.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-danger py-2 border-0 shadow-sm mb-3 fw-bold" *ngIf="serverErrorMessage">
+          <i class="fa-solid fa-triangle-exclamation me-2"></i> {{ serverErrorMessage }}
+        </div>
+
+        <div class="card-footer bg-transparent border-0 d-flex flex-column flex-sm-row justify-content-between align-items-center px-0 mt-4 gap-3">
+          <div class="form-check form-switch ms-2">
+            <input class="form-check-input" type="checkbox" id="isActive" name="isActive" [(ngModel)]="user.isActive">
+            <label class="form-check-label fw-bold ms-2" for="isActive">Account Active</label>
+          </div>
+          <div class="w-100 w-sm-auto d-flex gap-2">
+            <button type="button" class="btn btn-light border flex-grow-1 px-4 fw-bold" (click)="resetForm(form)">
+              <i class="fa-solid fa-arrow-rotate-left me-1"></i> Reset
+            </button>
+            <button type="submit" class="btn btn-primary flex-grow-1 px-5 shadow-sm fw-bold" [disabled]="isLoading">
+               <span *ngIf="!isLoading">Register User</span>
+               <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

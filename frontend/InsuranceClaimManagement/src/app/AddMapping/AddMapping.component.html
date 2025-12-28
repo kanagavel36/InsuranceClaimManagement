@@ -1,0 +1,103 @@
+<div class="container mt-4 mb-5 px-2 px-sm-3">
+  <div class="card shadow-sm border-0 main-form-card">
+    
+    <div class="card-header text-white py-3" style="background-color: #193ea1;">
+      <h4 class="mb-0 fw-bold">
+        <i class="fa-solid fa-link me-2"></i> Policy Assignment
+      </h4>
+      <p class="mb-0 small opacity-75">Link insurance plans with user accounts</p>
+    </div>
+    
+    <div class="card-body p-3 p-sm-4 bg-white">
+      <form #form="ngForm" (ngSubmit)="onSubmit(form)">
+        
+        <div class="form-section-header">
+          <i class="fa-solid fa-user-check"></i> Account Selection
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-12">
+            <label class="form-label">Search & Select User <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-id-card"></i></span>
+              <select [(ngModel)]="mapping.userId" name="userId" #userSelect="ngModel" required 
+                      [class.is-invalid]="userSelect.invalid && (userSelect.touched || form.submitted)"
+                      class="form-select">
+                <option [value]="0" disabled>-- Choose User (Name - Email) --</option>
+                <option *ngFor="let u of users" [value]="u.userId">
+                  {{ u.userDetails?.fullName }} - ({{ u.userEmail }})
+                </option>
+              </select>
+            </div>
+            <div class="text-danger small mt-1 fw-bold" *ngIf="mapping.userId == 0 && (userSelect.touched || form.submitted)">
+               Please select a valid user.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section-header">
+          <i class="fa-solid fa-file-shield"></i> Policy Inventory
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-12">
+            <label class="form-label">Assign Policy <span class="text-danger">*</span> <small class="text-muted ms-2">(Hold Ctrl to select multiple)</small></label>
+            <div class="input-group">
+              <span class="input-group-text align-items-start pt-2"><i class="fa-solid fa-list-check"></i></span>
+              <select [(ngModel)]="mapping.policyIds" name="policyIds" #policySelect="ngModel" required 
+                      class="form-select custom-multi-select" multiple size="6"
+                      [class.is-invalid]="mapping.policyIds.length == 0 && form.submitted">
+                <option *ngFor="let p of policies" [value]="p.policyId">
+                  {{ p.policyName }} (₹{{ p.coverageAmount | number }})
+                </option>
+              </select>
+            </div>
+            <div class="text-danger small mt-1 fw-bold" *ngIf="mapping.policyIds.length == 0 && form.submitted">
+              At least one policy must be selected.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section-header">
+          <i class="fa-solid fa-clock-rotate-left"></i> Assignment Settings
+        </div>
+        <div class="row g-3 mb-4 align-items-end">
+          <div class="col-12 col-md-6">
+            <label class="form-label">Activation Date <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-calendar-check"></i></span>
+              <input type="date" [(ngModel)]="mapping.policyTakenDate" name="policyTakenDate" 
+                     #dateInput="ngModel" required class="form-control">
+            </div>
+            <div class="text-danger small mt-1 fw-bold" *ngIf="dateInput.invalid && (dateInput.touched || form.submitted)">
+               Policy start date is required.
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+             <div class="status-switch-wrapper p-2 border rounded-3 bg-light d-flex align-items-center">
+              <div class="form-check form-switch ms-2">
+                <input class="form-check-input" type="checkbox" id="isActive" name="isActive" [(ngModel)]="mapping.isActive">
+                <label class="form-check-label fw-bold ms-2" for="isActive">Set as Active Assignment</label>
+              </div>
+             </div>
+          </div>
+        </div>
+
+        <div class="alert alert-danger py-2 border-0 shadow-sm mb-3 fw-bold" *ngIf="serverErrorMessage">
+          <i class="fa-solid fa-triangle-exclamation me-2"></i> {{ serverErrorMessage }}
+        </div>
+
+        <div class="card-footer bg-transparent border-0 d-flex flex-column flex-sm-row justify-content-end align-items-center px-0 mt-4 gap-2">
+          <button type="button" class="btn btn-light border w-100 w-sm-auto px-4 fw-bold order-2 order-sm-1" (click)="resetForm(form)">
+            <i class="fa-solid fa-eraser me-1"></i> Reset
+          </button>
+          <button type="submit" class="btn btn-primary w-100 w-sm-auto px-5 shadow-sm fw-bold order-1 order-sm-2" 
+                  [disabled]="isLoading">
+            <span *ngIf="!isLoading"><i class="fa-solid fa-paper-plane me-1"></i> Confirm Assignment</span>
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+            <span *ngIf="isLoading">Processing...</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
